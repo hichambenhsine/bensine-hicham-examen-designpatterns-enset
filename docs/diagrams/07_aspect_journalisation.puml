@@ -1,0 +1,37 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+title Aspect - Journalisation
+
+class JournalisationAspect <<aspect>> {
+    + journaliser(joinPoint : ProceedingJoinPoint) : Object
+}
+
+class AuditLogService {
+    + {static} enregistrer(methode : String, issue : String) : void
+    + {static} getEntrees() : List<EntreeLog>
+}
+
+class "model..* / pricing..* / decorator..* / state..* / observer..*" as Cibles <<cibles>>
+
+JournalisationAspect ..> AuditLogService : "enregistre >"
+JournalisationAspect ..> Cibles : "@Around\n intercepte >"
+
+note right of JournalisationAspect
+  Journalise SUCCES / EXCEPTION
+  puis relance l'exception
+end note
+
+@enduml

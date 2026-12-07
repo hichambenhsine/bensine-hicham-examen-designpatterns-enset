@@ -1,0 +1,45 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+title Pattern Strategy
+
+interface PolitiqueTarifaire {
+    + calculer(poidsKg : Double, distanceKm : Double) : Double
+}
+
+class TarifStandard {
+    + calculer(poidsKg : Double, distanceKm : Double) : Double
+}
+
+class TarifExpress {
+    + calculer(poidsKg : Double, distanceKm : Double) : Double
+}
+
+class Troncon {
+    - distance : Double
+    + calculerCout(poidsKg : Double) : Double
+    + setPolitiqueTarifaire(politiqueTarifaire : PolitiqueTarifaire) : void
+}
+
+TarifStandard ..|> PolitiqueTarifaire
+TarifExpress ..|> PolitiqueTarifaire
+Troncon --> "1" PolitiqueTarifaire : "-politiqueTarifaire\n applique >"
+
+note right of Troncon
+  calculerCout() délègue
+  à la stratégie courante
+end note
+
+@enduml

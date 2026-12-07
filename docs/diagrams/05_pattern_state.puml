@@ -1,0 +1,54 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+title Pattern State
+
+class Expedition {
+    + expedier() : void
+    + confirmerLivraison() : void
+    + ajouterTroncon(troncon : ITroncon) : void
+    + changerEtat(nouvelEtat : EtatExpedition) : void
+}
+
+interface EtatExpedition {
+    + getNom() : String
+    + expedier(expedition : Expedition) : void
+    + confirmerLivraison(expedition : Expedition) : void
+    + ajouterTroncon(expedition : Expedition, troncon : ITroncon) : void
+}
+
+class EtatPreparation {
+    + expedier(expedition : Expedition) : void
+}
+
+class EtatEnTransit {
+    + confirmerLivraison(expedition : Expedition) : void
+}
+
+class EtatLivree {
+}
+
+Expedition --> "1" EtatExpedition : "-etat\n délègue >"
+EtatPreparation ..|> EtatExpedition
+EtatEnTransit ..|> EtatExpedition
+EtatLivree ..|> EtatExpedition
+EtatExpedition ..> Expedition : "agit sur >"
+
+note bottom of EtatPreparation
+  Seul état autorisant
+  la modification d'itinéraire
+end note
+
+@enduml

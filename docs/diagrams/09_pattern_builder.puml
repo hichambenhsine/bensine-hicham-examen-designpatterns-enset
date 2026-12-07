@@ -1,0 +1,42 @@
+﻿@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+title Pattern Builder
+
+class ExpeditionBuilder {
+    - id : String
+    - referenceColis : String
+    - poidsColis : Double
+    - troncons : List<ITroncon>
+    + avecId(id : String) : ExpeditionBuilder
+    + pourColis(reference : String, poidsKg : Double) : ExpeditionBuilder
+    + ajouterTroncon(troncon : ITroncon) : ExpeditionBuilder
+    + construire() : Expedition
+}
+
+class Expedition {
+    - id : String
+    + estItineraireValide() : Boolean
+    + estimerCout() : Double
+}
+
+interface ITroncon {
+    + calculerCout(poidsKg : Double) : Double
+}
+
+ExpeditionBuilder ..> Expedition : "construit >"
+ExpeditionBuilder o-- "0..*" ITroncon : "-troncons\n prépare >"
+
+@enduml

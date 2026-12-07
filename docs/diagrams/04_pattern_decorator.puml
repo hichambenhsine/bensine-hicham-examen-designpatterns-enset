@@ -1,0 +1,51 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+title Pattern Decorator
+
+interface ITroncon {
+    + calculerCout(poidsKg : Double) : Double
+}
+
+class Troncon {
+    - distance : Double
+    + calculerCout(poidsKg : Double) : Double
+}
+
+abstract class OptionTronconDecorator {
+    # getSurcout() : Double
+    + calculerCout(poidsKg : Double) : Double
+}
+
+class OptionSuiviRenforce {
+    # getSurcout() : Double
+}
+
+class OptionManutentionSpeciale {
+    # getSurcout() : Double
+}
+
+Troncon ..|> ITroncon
+OptionTronconDecorator ..|> ITroncon
+OptionTronconDecorator o--> "1" ITroncon : "#tronconDecore\n décore >"
+OptionSuiviRenforce --|> OptionTronconDecorator
+OptionManutentionSpeciale --|> OptionTronconDecorator
+
+note right of OptionTronconDecorator
+  calculerCout() =
+  cout décoré + surcoût
+end note
+
+@enduml

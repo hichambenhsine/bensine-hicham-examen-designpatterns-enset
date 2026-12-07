@@ -1,0 +1,50 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+title Pattern Observer
+
+class Expedition {
+    + abonner(observateur : ObservateurExpedition) : void
+    + desabonner(observateur : ObservateurExpedition) : void
+    + notifierObservateurs(ancienEtat : String, nouvelEtat : String) : void
+}
+
+interface ObservateurExpedition {
+    + mettreAJour(evenement : EvenementExpedition) : void
+}
+
+class EvenementExpedition {
+    - ancienEtat : String
+    - nouvelEtat : String
+    - dateHeure : LocalDateTime
+}
+
+class TableauDeBord {
+    - historique : List<EvenementExpedition>
+    + mettreAJour(evenement : EvenementExpedition) : void
+}
+
+class ServiceInformationClient {
+    - notifications : List<String>
+    + mettreAJour(evenement : EvenementExpedition) : void
+}
+
+Expedition o-- "0..*" ObservateurExpedition : "-observateurs\n notifie >"
+TableauDeBord ..|> ObservateurExpedition
+ServiceInformationClient ..|> ObservateurExpedition
+ObservateurExpedition ..> EvenementExpedition : "reçoit >"
+EvenementExpedition --> "1" Expedition : "-expedition\n concerne >"
+
+@enduml

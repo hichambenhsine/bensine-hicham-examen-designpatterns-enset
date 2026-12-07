@@ -1,0 +1,38 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+title Pattern Adapter
+
+interface PolitiqueTarifaire {
+    + calculer(poidsKg : Double, distanceKm : Double) : Double
+}
+
+class AncienCalculateur {
+    + prixCentimes(poidsGrammes : Integer, distanceKm : Double) : Integer
+}
+
+class AncienCalculateurAdapter {
+    + calculer(poidsKg : Double, distanceKm : Double) : Double
+}
+
+AncienCalculateurAdapter ..|> PolitiqueTarifaire
+AncienCalculateurAdapter --> "1" AncienCalculateur : "-ancienCalculateur\n adapte >"
+
+note bottom of AncienCalculateurAdapter
+  kg -> grammes (arrondi)
+  centimes -> dirhams
+end note
+
+@enduml

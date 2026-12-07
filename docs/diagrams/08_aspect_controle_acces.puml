@@ -1,0 +1,49 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 10
+skinparam class {
+    BackgroundColor white
+    ArrowColor #175e96
+    BorderColor #175e96
+    FontColor #084c61
+    HeaderBackgroundColor #F4F7F9
+}
+
+title Aspect - Contrôle d'accès
+
+class ControleAccesAspect <<aspect>> {
+    + verifierAcces() : void
+}
+
+class ContexteSecurite {
+    + {static} connecter(utilisateur : Utilisateur) : void
+    + {static} deconnecter() : void
+    + {static} getUtilisateurCourant() : Utilisateur
+}
+
+class Utilisateur {
+    - nom : String
+}
+
+class AccesRefuseException
+
+class Expedition {
+    + expedier() : void
+    + confirmerLivraison() : void
+}
+
+ContexteSecurite --> "0..1" Utilisateur : "-utilisateurCourant\n stocke >"
+ControleAccesAspect ..> ContexteSecurite : "vérifie >"
+ControleAccesAspect ..> AccesRefuseException : "lève >"
+ControleAccesAspect ..> Expedition : "@Before\n protège >"
+
+note right of ControleAccesAspect
+  Autorise uniquement
+  le rôle AGENT
+end note
+
+@enduml
