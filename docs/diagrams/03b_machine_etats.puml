@@ -1,0 +1,19 @@
+@startuml
+title Machine d'états - Expédition
+
+[*] --> Preparation
+
+Preparation : ajout / retrait / remplacement de tronçons autorisés
+EnTransit : modification d'itinéraire interdite
+Livree : modification d'itinéraire interdite
+
+Preparation --> EnTransit : expedier() [itinéraire valide]\n/ notifier observateurs
+Preparation --> Preparation : expedier() [itinéraire invalide]\n/ IllegalStateException
+
+EnTransit --> Livree : confirmerLivraison()\n/ notifier observateurs
+
+Preparation --> Preparation : confirmerLivraison()\n/ IllegalStateException
+EnTransit --> EnTransit : expedier()\n/ IllegalStateException
+Livree --> Livree : expedier() ou confirmerLivraison()\n/ IllegalStateException
+
+@enduml

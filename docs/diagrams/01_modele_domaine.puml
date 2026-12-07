@@ -1,0 +1,65 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+title Modèle de domaine - Expéditions
+
+package "io.github.hichambenhsine.expedition.model" {
+  enum TypeSite {
+    DEPOT
+    CENTRE_DE_TRI
+    POINT_RELAIS
+  }
+
+  class Site {
+    - code : String
+    - nom : String
+    - type : TypeSite
+    + getCode() : String
+    + getNom() : String
+    + getType() : TypeSite
+  }
+
+  class Colis {
+    - reference : String
+    - poids : double
+    + getReference() : String
+    + getPoids() : double
+  }
+
+  interface ITroncon {
+    + getSiteDepart() : Site
+    + getSiteArrivee() : Site
+    + getDistance() : double
+    + getPolitiqueTarifaire() : PolitiqueTarifaire
+    + setPolitiqueTarifaire(p : PolitiqueTarifaire) : void
+    + calculerCout(poidsKg : double) : double
+    + decrire() : String
+  }
+
+  class Troncon {
+    - distance : double
+    + calculerCout(poidsKg : double) : double
+  }
+
+  class Expedition {
+    - id : String
+    - itineraire : List<ITroncon>
+    + ajouterTroncon(t : ITroncon) : void
+    + retirerTroncon(index : int) : void
+    + remplacerTroncon(index : int, t : ITroncon) : void
+    + viderItineraire() : void
+    + estItineraireValide() : boolean
+    + estimerCout() : double
+    + expedier() : void
+    + confirmerLivraison() : void
+  }
+}
+
+Site --> TypeSite
+Troncon ..|> ITroncon
+Troncon --> "1" Site : siteDepart
+Troncon --> "1" Site : siteArrivee
+Expedition --> "1" Colis
+Expedition "1" o-- "1..*" ITroncon : itineraire
+
+@enduml

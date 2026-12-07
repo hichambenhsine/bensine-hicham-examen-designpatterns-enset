@@ -1,0 +1,49 @@
+@startuml
+skinparam classAttributeIconSize 0
+title Améliorations proposées
+
+package "improvement" {
+  class ExpeditionBuilder {
+    - id : String
+    - referenceColis : String
+    - poidsColis : double
+    - troncons : List<ITroncon>
+    + avecId(id : String) : ExpeditionBuilder
+    + pourColis(ref : String, poids : double) : ExpeditionBuilder
+    + ajouterTroncon(...) : ExpeditionBuilder
+    + construire() : Expedition
+  }
+}
+
+package "model" {
+  class Expedition
+  interface ITroncon
+}
+
+ExpeditionBuilder ..> Expedition : construit
+ExpeditionBuilder o-- ITroncon
+
+class ValidationHandler <<Chain of Responsibility>>
+class PoidsMaxHandler
+class ContinuiteItineraireHandler
+class RegleDouaniereHandler
+ValidationHandler <|-- PoidsMaxHandler
+ValidationHandler <|-- ContinuiteItineraireHandler
+ValidationHandler <|-- RegleDouaniereHandler
+ValidationHandler --> ValidationHandler : suivant
+
+class PolitiqueTarifaireFactory <<Factory>>
+class ItineraireMemento <<Memento>>
+class ExpeditionLot <<Composite>>
+
+ExpeditionLot o-- Expedition
+
+note right of ExpeditionBuilder
+  Implémenté dans le projet.
+end note
+note bottom of ValidationHandler
+  Proposition : pipeline de validation
+  avant expédition.
+end note
+
+@enduml
