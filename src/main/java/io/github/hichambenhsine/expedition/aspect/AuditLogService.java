@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
 
 public final class AuditLogService {
     public static final class EntreeLog {
@@ -42,19 +44,34 @@ public final class AuditLogService {
     }
 
     private static final List<EntreeLog> ENTREES = Collections.synchronizedList(new ArrayList<>());
+    private static final List<Consumer<EntreeLog>> ECOUTEURS = new CopyOnWriteArrayList<>();
 
     private AuditLogService() {
     }
 
     public static void enregistrer(String methode, String issue) {
         String message = "[LOG] Méthode: " + methode + " | Issue: " + issue;
-        ENTREES.add(new EntreeLog(LocalDateTime.now(), methode, issue, message));
+        EntreeLog entree = new EntreeLog(LocalDateTime.now(), methode, issue, message);
+        ENTREES.add(entree);
+        for (Consumer<EntreeLog> ecouteur : ECOUTEURS) {
+            ecouteur.accept(entree);
+        }
     }
 
     public static List<EntreeLog> getEntrees() {
         synchronized (ENTREES) {
             return List.copyOf(ENTREES);
         }
+    }
+
+    public static void ajouterEcouteur(Consumer<EntreeLog> ecouteur) {
+        if (ecouteur != null) {
+            ECOUTEURS.add(ecouteur);
+        }
+    }
+
+    public static void retirerEcouteur(Consumer<EntreeLog> ecouteur) {
+        ECOUTEURS.remove(ecouteur);
     }
 
     public static void vider() {

@@ -14,6 +14,10 @@ public abstract class OptionTronconDecorator implements ITroncon {
         this.tronconDecore = tronconDecore;
     }
 
+    public ITroncon getTronconDecore() {
+        return tronconDecore;
+    }
+
     protected abstract String getLibelleOption();
     protected abstract double getSurcout();
 
