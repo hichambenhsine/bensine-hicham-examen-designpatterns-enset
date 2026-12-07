@@ -1,12 +1,12 @@
-package ma.enset.expedition.state;
+package io.github.hichambenhsine.expedition.state;
 
-import ma.enset.expedition.model.Expedition;
-import ma.enset.expedition.model.ITroncon;
+import io.github.hichambenhsine.expedition.model.Expedition;
+import io.github.hichambenhsine.expedition.model.ITroncon;
 
-public class EtatEnTransit implements EtatExpedition {
+public class EtatLivree implements EtatExpedition {
     @Override
     public String getNom() {
-        return "En transit";
+        return "Livrée";
     }
 
     private void refuserModification() {
@@ -35,13 +35,11 @@ public class EtatEnTransit implements EtatExpedition {
 
     @Override
     public void expedier(Expedition expedition) {
-        throw new IllegalStateException("L'expédition est déjà en transit");
+        throw new IllegalStateException("Impossible d'expédier une expédition déjà livrée");
     }
 
     @Override
     public void confirmerLivraison(Expedition expedition) {
-        String ancien = getNom();
-        expedition.changerEtat(new EtatLivree());
-        expedition.notifierObservateurs(ancien, expedition.getEtat().getNom());
+        throw new IllegalStateException("L'expédition est déjà livrée");
     }
 }

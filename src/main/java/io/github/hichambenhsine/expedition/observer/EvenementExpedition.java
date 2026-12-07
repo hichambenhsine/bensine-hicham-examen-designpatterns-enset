@@ -1,6 +1,6 @@
-package ma.enset.expedition.observer;
+package io.github.hichambenhsine.expedition.observer;
 
-import ma.enset.expedition.model.Expedition;
+import io.github.hichambenhsine.expedition.model.Expedition;
 import java.time.LocalDateTime;
 
 public class EvenementExpedition {

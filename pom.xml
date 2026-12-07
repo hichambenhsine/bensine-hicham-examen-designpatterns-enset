@@ -97,9 +97,10 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>ma.enset.expedition.ui.ExpeditionApp</mainClass>
+                    <mainClass>io.github.hichambenhsine.expedition.ui.ExpeditionApp</mainClass>
                 </configuration>
             </plugin>
         </plugins>
     </build>
 </project>
+

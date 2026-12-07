@@ -1,7 +1,7 @@
-package ma.enset.expedition.state;
+package io.github.hichambenhsine.expedition.state;
 
-import ma.enset.expedition.model.Expedition;
-import ma.enset.expedition.model.ITroncon;
+import io.github.hichambenhsine.expedition.model.Expedition;
+import io.github.hichambenhsine.expedition.model.ITroncon;
 
 public interface EtatExpedition {
     String getNom();

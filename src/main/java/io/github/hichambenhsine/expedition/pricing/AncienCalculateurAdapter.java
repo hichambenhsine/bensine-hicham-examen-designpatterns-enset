@@ -1,4 +1,4 @@
-package ma.enset.expedition.pricing;
+package io.github.hichambenhsine.expedition.pricing;
 
 public class AncienCalculateurAdapter implements PolitiqueTarifaire {
     private final AncienCalculateur ancienCalculateur;

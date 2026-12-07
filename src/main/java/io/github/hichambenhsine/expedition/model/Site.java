@@ -1,4 +1,4 @@
-package ma.enset.expedition.model;
+package io.github.hichambenhsine.expedition.model;
 
 import java.util.Objects;
 

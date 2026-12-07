@@ -1,6 +1,6 @@
-package ma.enset.expedition.model;
+package io.github.hichambenhsine.expedition.model;
 
-import ma.enset.expedition.pricing.PolitiqueTarifaire;
+import io.github.hichambenhsine.expedition.pricing.PolitiqueTarifaire;
 
 public interface ITroncon {
     Site getSiteDepart();

@@ -1,9 +1,9 @@
-package ma.enset.expedition.model;
+package io.github.hichambenhsine.expedition.model;
 
-import ma.enset.expedition.observer.EvenementExpedition;
-import ma.enset.expedition.observer.ObservateurExpedition;
-import ma.enset.expedition.state.EtatExpedition;
-import ma.enset.expedition.state.EtatPreparation;
+import io.github.hichambenhsine.expedition.observer.EvenementExpedition;
+import io.github.hichambenhsine.expedition.observer.ObservateurExpedition;
+import io.github.hichambenhsine.expedition.state.EtatExpedition;
+import io.github.hichambenhsine.expedition.state.EtatPreparation;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;

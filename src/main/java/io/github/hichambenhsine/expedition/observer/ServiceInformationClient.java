@@ -1,4 +1,4 @@
-package ma.enset.expedition.observer;
+package io.github.hichambenhsine.expedition.observer;
 
 import java.util.ArrayList;
 import java.util.Collections;

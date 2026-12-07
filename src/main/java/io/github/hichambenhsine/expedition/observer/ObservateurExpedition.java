@@ -1,4 +1,4 @@
-package ma.enset.expedition.observer;
+package io.github.hichambenhsine.expedition.observer;
 
 public interface ObservateurExpedition {
     void mettreAJour(EvenementExpedition evenement);

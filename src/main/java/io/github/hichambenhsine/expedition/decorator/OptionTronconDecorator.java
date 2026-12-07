@@ -1,8 +1,8 @@
-package ma.enset.expedition.decorator;
+package io.github.hichambenhsine.expedition.decorator;
 
-import ma.enset.expedition.model.ITroncon;
-import ma.enset.expedition.model.Site;
-import ma.enset.expedition.pricing.PolitiqueTarifaire;
+import io.github.hichambenhsine.expedition.model.ITroncon;
+import io.github.hichambenhsine.expedition.model.Site;
+import io.github.hichambenhsine.expedition.pricing.PolitiqueTarifaire;
 
 public abstract class OptionTronconDecorator implements ITroncon {
     protected final ITroncon tronconDecore;

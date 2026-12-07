@@ -1,6 +1,6 @@
-package ma.enset.expedition.decorator;
+package io.github.hichambenhsine.expedition.decorator;
 
-import ma.enset.expedition.model.ITroncon;
+import io.github.hichambenhsine.expedition.model.ITroncon;
 
 public class OptionManutentionSpeciale extends OptionTronconDecorator {
     public OptionManutentionSpeciale(ITroncon tronconDecore) {

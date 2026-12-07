@@ -1,4 +1,4 @@
-package ma.enset.expedition.pricing;
+package io.github.hichambenhsine.expedition.pricing;
 
 public class TarifExpress implements PolitiqueTarifaire {
     @Override
