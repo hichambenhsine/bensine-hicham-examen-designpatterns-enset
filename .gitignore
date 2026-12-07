@@ -1,0 +1,19 @@
+﻿/target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# Captures manuelles (non suivies)
+docs/screenshot/
+
+# Rapport LaTeX (non suivi)
+report/
+*.tex
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
