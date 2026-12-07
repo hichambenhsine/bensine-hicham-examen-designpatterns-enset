@@ -35,11 +35,14 @@ Le projet répond à ce problème en séparant les responsabilités :
 |   |-- ameliorations_patterns.md
 |   `-- diagrams/
 |       |-- 01_modele_domaine.puml
-|       |-- 02_tarification_options.puml
-|       |-- 03_etat_observateurs.puml
-|       |-- 03b_machine_etats.puml
-|       |-- 04_aspects_aop.puml
-|       `-- 05_ameliorations.puml
+|       |-- 02_pattern_strategy.puml
+|       |-- 03_pattern_adapter.puml
+|       |-- 04_pattern_decorator.puml
+|       |-- 05_pattern_state.puml
+|       |-- 06_pattern_observer.puml
+|       |-- 07_aspect_journalisation.puml
+|       |-- 08_aspect_controle_acces.puml
+|       `-- 09_pattern_builder.puml
 `-- src/
     |-- main/java/io/github/hichambenhsine/expedition/
     |   |-- model/
@@ -57,11 +60,14 @@ Le projet répond à ce problème en séparant les responsabilités :
 ## Diagrammes UML
 Les diagrammes PlantUML sont disponibles dans `docs/diagrams/` :
 - [01_modele_domaine.puml](docs/diagrams/01_modele_domaine.puml) : modèle de domaine.
-- [02_tarification_options.puml](docs/diagrams/02_tarification_options.puml) : Strategy, Adapter et Decorator.
-- [03_etat_observateurs.puml](docs/diagrams/03_etat_observateurs.puml) : State et Observer.
-- [03b_machine_etats.puml](docs/diagrams/03b_machine_etats.puml) : machine d'états de l'expédition.
-- [04_aspects_aop.puml](docs/diagrams/04_aspects_aop.puml) : aspects AspectJ et sécurité.
-- [05_ameliorations.puml](docs/diagrams/05_ameliorations.puml) : améliorations proposées.
+- [02_pattern_strategy.puml](docs/diagrams/02_pattern_strategy.puml) : pattern Strategy.
+- [03_pattern_adapter.puml](docs/diagrams/03_pattern_adapter.puml) : pattern Adapter.
+- [04_pattern_decorator.puml](docs/diagrams/04_pattern_decorator.puml) : pattern Decorator.
+- [05_pattern_state.puml](docs/diagrams/05_pattern_state.puml) : pattern State.
+- [06_pattern_observer.puml](docs/diagrams/06_pattern_observer.puml) : pattern Observer.
+- [07_aspect_journalisation.puml](docs/diagrams/07_aspect_journalisation.puml) : aspect de journalisation.
+- [08_aspect_controle_acces.puml](docs/diagrams/08_aspect_controle_acces.puml) : aspect de contrôle d'accès.
+- [09_pattern_builder.puml](docs/diagrams/09_pattern_builder.puml) : pattern Builder.
 
 La justification détaillée des choix est disponible dans [docs/conception_patterns.md](docs/conception_patterns.md) et les pistes d'évolution dans [docs/ameliorations_patterns.md](docs/ameliorations_patterns.md).
 
